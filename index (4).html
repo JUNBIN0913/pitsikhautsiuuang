@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>僻字考究網</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%278%27 fill=%27%23A8382B%27/%3E%3Ctext x=%2732%27 y=%2748%27 font-size=%2744%27 text-anchor=%27middle%27 fill=%27white%27%3E僻%3C/text%3E%3C/svg%3E">
+<style>
+/* 預設字型（網站一打開就有）。後臺「字型庫」上傳／新增的字型會由程式動態追加或覆蓋 */
+@font-face{font-family:'TW-Kai';src:url('fonts/edukai-5_1.woff2') format('woff2');font-display:swap;}
+@font-face{font-family:'TW-Kai-40';src:url('fonts/edukai-4_0.woff2') format('woff2');font-display:swap;}
+@font-face{font-family:'TW-Kai-98';src:url('fonts/TW-Kai-98_1.woff2') format('woff2');font-display:swap;}
+@font-face{font-family:'TW-Kai-Plus';src:url('fonts/TW-Kai-Plus-98_1.woff2') format('woff2');font-display:swap;}
+@font-face{font-family:'TW-Kai-ExtB';src:url('fonts/TW-Kai-Ext-B-98_1.woff2') format('woff2');font-display:swap;}
+@font-face{font-family:'NomNaTong';src:url('fonts/NomNaTong-Regular.woff2') format('woff2');font-display:swap;}
+@font-face{font-family:'WenJinMincho';src:url('fonts/WenJinMincho-Plane0.woff2') format('woff2');font-display:swap;}
+@font-face{font-family:'WenJinMincho-Plane3';src:url('fonts/WenJinMincho-Plane3.woff2') format('woff2');font-display:swap;}
+@font-face{font-family:'WenJinMincho-Plane2';src:url('fonts/WenJinMincho-Plane2.woff2') format('woff2');font-display:swap;}
+/* AutoMix：拉丁字母／拼音調號 → Times New Roman；漢字、注音符號 → edukai（TW-Kai）。逐字自動判斷 */
+@font-face{font-family:'AutoMix';src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('TimesNewRoman');unicode-range:U+0000-02AF,U+0300-036F,U+1E00-1EFF;}
+@font-face{font-family:'AutoMix';src:url('fonts/edukai-5_1.woff2') format('woff2');unicode-range:U+02B0-02FF,U+0370-1DFF,U+1F00-10FFFF;font-display:swap;}
+
+:root{
+  --paper:#EAE3D2; --paper-deep:#DFD6BE; --paper-card:#F1EBDC;
+  --ink:#262220; --ink-soft:#54493d;
+  --seal:#A8382B; --seal-deep:#832A20;
+  --jade:#5E7B6E; --stone:#948C77; --gold:#AD8A4E; --line:#c9bd9e;
+  --indigo:#3B4F63; --word:#2B579A;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'TW-Kai','Times New Roman',serif;line-height:1.7;
+  background-image:radial-gradient(circle at 20% 10%, rgba(0,0,0,0.025) 0, transparent 45%),radial-gradient(circle at 80% 60%, rgba(0,0,0,0.02) 0, transparent 50%);}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+.wrap-wide{max-width:1240px;margin:0 auto;padding:0 24px;}
+.phon{font-family:'AutoMix','TW-Kai',serif;}
+
+/* ================= SHARED TOP NAV ================= */
+.site-topnav{background:var(--ink);color:var(--paper-card);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;font-family:'TW-Kai',serif;font-size:13px;height:48px;}
+.site-topnav .site-mark{font-family:'TW-Kai',serif;font-size:15px;letter-spacing:.08em;cursor:pointer;}
+.site-topnav .nav-actions{display:flex;gap:14px;align-items:center;}
+.site-topnav .nav-btn,.site-topnav .nav-link{background:transparent;border:1px solid rgba(255,255,255,.4);color:var(--paper-card);padding:5px 14px;border-radius:14px;cursor:pointer;font-family:'TW-Kai',serif;font-size:12.5px;}
+.site-topnav .nav-btn:hover,.site-topnav .nav-link:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ================= PUBLIC SITE ================= */
+header.hero{padding:56px 0 40px;border-bottom:1px solid var(--line);position:relative;}
+h1.title{font-family:'TW-Kai',serif;font-size:clamp(40px,7vw,68px);margin:0 0 10px;color:var(--ink);font-weight:400;letter-spacing:.04em;}
+.title .rare-char{color:var(--seal);}
+p.lede{max-width:560px;color:var(--ink-soft);font-size:16px;margin:0;}
+.hero-seal{position:absolute;right:24px;top:48px;width:86px;height:86px;border:3px solid var(--seal);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--seal);font-family:'TW-Kai-Plus','TW-Kai',serif;font-size:34px;transform:rotate(-4deg);opacity:.88;}
+@media(max-width:640px){.hero-seal{display:none;}}
+
+.search-panel{margin-top:28px;background:var(--paper-card);border:1px solid var(--line);border-radius:10px;padding:22px 24px 20px;box-shadow:0 1px 0 rgba(0,0,0,.03);}
+.search-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.search-row input[type=text]{flex:1;min-width:200px;font-family:'TW-Kai','Times New Roman',serif;font-size:16px;padding:10px 14px;border:1px solid var(--stone);border-radius:6px;background:#fff;color:var(--ink);}
+.go-btn{font-family:'TW-Kai',serif;font-size:15px;background:var(--seal);color:#fff;border:none;padding:11px 22px;border-radius:6px;cursor:pointer;transition:.15s;}
+.go-btn:hover{background:var(--seal-deep);}
+.ids-symbols{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px;}
+.ids-symbols button{font-family:'TW-Kai',serif;font-size:21px;width:38px;height:38px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--ink);}
+.ids-symbols button:hover{border-color:var(--gold);color:var(--seal);}
+.search-explain{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:16px;color:var(--ink-soft);font-family:'TW-Kai',serif;line-height:1.85;}
+.search-explain p{margin:0 0 10px;}
+.search-explain .ex{color:var(--stone);font-size:15px;}
+
+.sync-banner{background:var(--paper-deep);border:1px solid var(--line);border-left:3px solid var(--jade);border-radius:4px;padding:8px 14px;font-size:12.5px;color:var(--ink-soft);font-family:'TW-Kai',serif;margin-top:16px;}
+.result-meta{margin:14px 0 14px;color:var(--ink-soft);font-size:14px;font-family:'TW-Kai',serif;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding-bottom:40px;}
+.card{background:var(--paper-card);border:1px solid var(--line);border-radius:10px;padding:20px 18px 16px;cursor:pointer;position:relative;transition:.18s;}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(38,34,32,.10);border-color:var(--gold);}
+.card .glyph{font-size:64px;text-align:center;color:var(--ink);margin-bottom:8px;line-height:1.1;}
+.card .py{text-align:center;font-family:'AutoMix','TW-Kai',serif;color:var(--jade);font-size:14px;margin-bottom:2px;}
+.card .zy{text-align:center;font-family:'AutoMix','TW-Kai',serif;color:var(--ink-soft);font-size:13px;}
+.stroke-seal{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--seal);color:var(--seal);display:flex;align-items:center;justify-content:center;font-size:12px;font-family:'TW-Kai',serif;}
+.glyph-img{display:block;margin:0 auto 8px;height:64px;max-width:90%;object-fit:contain;filter:grayscale(1) contrast(1.1);}
+.detail-glyph-img{height:96px;max-width:180px;object-fit:contain;filter:grayscale(1) contrast(1.1);}
+.pending-badge{display:inline-block;font-family:'TW-Kai',serif;font-size:11px;border:1px dashed var(--gold);color:var(--gold);border-radius:12px;padding:2px 9px;margin-bottom:6px;letter-spacing:.05em;}
+.empty{text-align:center;color:var(--stone);padding:60px 0;font-family:'TW-Kai',serif;}
+
+.charpage{padding:32px 0 60px;}
+.back-btn{margin-bottom:18px;}
+.detail{background:var(--paper-card);max-width:860px;width:100%;margin:0 auto;border-radius:12px;padding:34px 34px 28px;position:relative;border:1px solid var(--line);}
+.detail-head{display:flex;justify-content:center;gap:22px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px;}
+.detail-glyph{font-size:130px;line-height:1;color:var(--ink);}
+.field-table{width:100%;border-collapse:collapse;margin-bottom:18px;}
+.field-table tr{border-bottom:1px dashed var(--line);}
+.field-table td{padding:10px 16px 10px 4px;vertical-align:top;font-size:16.5px;font-family:'TW-Kai',serif;}
+.field-table td:last-child{padding-left:18px;}
+.field-table td:first-child{width:120px;color:var(--jade);font-family:'TW-Kai',serif;font-size:15.5px;letter-spacing:.05em;border-right:1px solid var(--line);}
+.def-cell{font-size:17.5px;font-family:'TW-Kai',serif;line-height:1.9;}
+.def-cell p{margin:0 0 .4em;}
+.report-toggle h4{font-family:'TW-Kai',serif;font-size:15px;letter-spacing:.04em;color:var(--stone);margin:0 0 10px;}
+.ref-item{display:flex;flex-direction:column;gap:10px;margin-bottom:22px;font-size:15.5px;font-family:'TW-Kai',serif;color:var(--ink-soft);}
+.ref-item:last-child{margin-bottom:0;}
+.ref-item img{width:100%;max-width:480px;height:auto;object-fit:contain;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff;}
+.ref-item img:hover{border-color:var(--gold);}
+.report-toggle{margin-top:20px;border-top:1px solid var(--line);padding-top:16px;text-align:center;}
+.report-btn{font-family:'TW-Kai',serif;background:none;border:1px solid var(--seal);color:var(--seal);padding:8px 16px;border-radius:20px;font-size:14.5px;cursor:pointer;}
+.report-form{display:none;margin-top:14px;gap:8px;flex-direction:column;}
+.report-form.show{display:flex;}
+.report-form textarea, .report-form input{font-family:'TW-Kai',serif;padding:8px 10px;border:1px solid var(--stone);border-radius:6px;font-size:14.5px;}
+.report-form button{align-self:flex-start;background:var(--jade);color:#fff;border:none;padding:8px 18px;border-radius:6px;cursor:pointer;font-family:'TW-Kai',serif;}
+.report-status{font-size:13.5px;color:var(--jade);margin-top:6px;font-family:'TW-Kai',serif;}
+
+/* ---- image lightbox (zoom/pan) ---- */
+.img-lightbox{position:fixed;inset:0;background:rgba(20,18,16,.92);display:none;align-items:center;justify-content:center;z-index:400;overflow:hidden;}
+.img-lightbox.show{display:flex;}
+.lightbox-close{position:absolute;top:20px;right:24px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer;z-index:401;}
+.lightbox-close:hover{background:rgba(255,255,255,.22);}
+.lightbox-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.6);font-family:'TW-Kai',serif;font-size:12.5px;z-index:401;}
+.lightbox-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;}
+.lightbox-stage.dragging{cursor:grabbing;}
+.lightbox-stage img{max-width:88%;max-height:88%;user-select:none;pointer-events:none;}
+
+footer{text-align:center;padding:30px 0 50px;color:var(--stone);font-size:12px;font-family:'TW-Kai',serif;letter-spacing:.04em;}
+
+/* 通用按鈕（前後台共用） */
+.btn{font-family:'TW-Kai',serif;font-size:13.5px;padding:8px 16px;border-radius:6px;cursor:pointer;border:1px solid var(--stone);background:#fff;}
+.btn.primary{background:var(--seal);color:#fff;border-color:var(--seal);}
+.btn.ghost{background:transparent;}
+
+/* ================= ADMIN：登入 ================= */
+#adminView{display:none;}
+.login-screen{max-width:380px;margin:80px auto;background:var(--paper-card);border:1px solid var(--line);border-radius:12px;padding:34px;}
+.login-screen h2{font-family:'TW-Kai',serif;font-weight:400;margin-top:0;}
+.login-screen input{width:100%;padding:10px 12px;border:1px solid var(--stone);border-radius:6px;margin-bottom:12px;font-family:'TW-Kai',serif;font-size:14px;}
+.login-screen button{width:100%;padding:10px;background:var(--seal);color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:'TW-Kai',serif;}
+.login-screen .fp{display:block;text-align:center;margin-top:12px;font-size:12.5px;color:var(--jade);cursor:pointer;font-family:'TW-Kai',serif;}
+.login-err{color:var(--seal);font-size:12.5px;margin-bottom:10px;font-family:'TW-Kai',serif;}
+
+/* ================= ADMIN：Word 風格介面 ================= */
+#adminApp.wd{display:none;flex-direction:column;height:calc(100vh - 48px);background:#e6e6e6;font-family:'TW-Kai',serif;line-height:1.4;color:#222;}
+.wd-title{background:var(--word);color:#fff;display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 10px;font-size:13.5px;flex-shrink:0;}
+.wd-tl,.wd-tr{display:flex;align-items:center;gap:6px;min-width:260px;}
+.wd-tr{justify-content:flex-end;}
+.wd-tc{flex:1;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.wd-qa{background:transparent;border:1px solid transparent;color:#fff;height:26px;min-width:28px;padding:0 8px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:14px;}
+.wd-qa:hover{background:rgba(255,255,255,.18);}
+.wd-save{font-size:12.5px;opacity:.95;padding:0 8px 0 2px;}
+.wd-save.warn{color:#ffd9d4;}
+.wd-tabs{background:#f3f3f3;display:flex;align-items:flex-end;padding:0 10px;height:36px;border-bottom:1px solid #d6d6d6;flex-shrink:0;}
+.wd-tab{background:none;border:none;border-bottom:3px solid transparent;color:#444;padding:6px 16px 5px;font-size:15px;cursor:pointer;font-family:inherit;}
+.wd-tab:hover{background:#e6e6e6;}
+.wd-tab.active{border-bottom-color:var(--word);color:var(--word);font-weight:bold;}
+.wd-ribbon{background:#f3f3f3;border-bottom:1px solid #d0d0d0;height:104px;flex-shrink:0;overflow:visible;position:relative;z-index:30;}
+.rb-pane{display:flex;height:100%;padding:4px 6px;}
+.rb-group{display:flex;flex-direction:column;justify-content:space-between;padding:0 10px;border-right:1px solid #d6d6d6;}
+.rb-body{display:flex;flex-direction:column;gap:5px;flex:1;justify-content:center;}
+.rb-row{display:flex;align-items:center;gap:3px;}
+.rb-label{text-align:center;font-size:12px;color:#666;padding-bottom:1px;}
+.rb-btn{min-width:28px;height:28px;border:1px solid transparent;background:transparent;border-radius:3px;cursor:pointer;font-family:inherit;font-size:15px;color:#333;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;gap:4px;}
+.rb-btn:hover{background:#e1e1e1;border-color:#c8c8c8;}
+.rb-btn.on{background:#c7e0f4;border-color:#8dbde6;}
+.rb-big{flex-direction:column;height:64px;min-width:58px;font-size:13.5px;gap:2px;}
+.rb-sep{width:1px;height:22px;background:#d0d0d0;margin:0 3px;}
+.fontbox{position:relative;display:flex;border:1px solid #bdbdbd;background:#fff;border-radius:2px;height:28px;}
+.fontbox input{width:178px;border:none;padding:0 6px;font-family:inherit;font-size:14px;background:transparent;cursor:default;outline:none;}
+.fontbox .fb-arrow{border:none;border-left:1px solid #e0e0e0;background:transparent;width:22px;cursor:pointer;font-size:11px;}
+.fontlist{position:absolute;top:28px;left:-1px;width:300px;max-height:340px;overflow:auto;background:#fff;border:1px solid #bdbdbd;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:60;}
+.fl-item{padding:6px 10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:14px;}
+.fl-item:hover{background:#dbe8f7;}
+.fl-item small{color:#888;font-size:11.5px;font-family:'Times New Roman',serif;}
+.sizesel{height:28px;border:1px solid #bdbdbd;background:#fff;border-radius:2px;font-family:'Times New Roman',serif;font-size:14px;width:58px;}
+.colorbtn{position:relative;}
+.colorbtn input[type=color]{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer;border:none;padding:0;}
+.idspop{position:absolute;top:100px;background:#fff;border:1px solid #bdbdbd;box-shadow:0 4px 14px rgba(0,0,0,.2);padding:8px;display:none;grid-template-columns:repeat(6,36px);gap:4px;z-index:70;}
+.idspop button{width:36px;height:36px;font-size:20px;font-family:'TW-Kai',serif;background:#fafafa;border:1px solid #ddd;border-radius:3px;cursor:pointer;}
+.idspop button:hover{background:#dbe8f7;}
+
+.wd-main{flex:1;min-height:0;position:relative;}
+.wd-canvas{position:absolute;inset:0;overflow:auto;background:#e6e6e6;padding:26px 0 80px;}
+.page{background:#fff;width:min(880px,94%);margin:0 auto;box-shadow:0 1px 5px rgba(0,0,0,.28);padding:52px 60px 70px;min-height:1050px;}
+.wd-panel{position:absolute;inset:0;overflow:auto;background:#fff;padding:30px 44px 80px;}
+.wd-panel h2{font-weight:normal;font-size:24px;margin:0 0 14px;color:var(--word);}
+.page .detail-head{flex-direction:column;align-items:center;gap:8px;}
+.page .field-table td:first-child{user-select:none;}
+.ed{outline:none;min-height:1.5em;border-radius:3px;padding:1px 4px;margin:-1px -4px;word-break:break-word;}
+.ed:hover{background:#f4f8fd;}
+.ed:focus{background:#eef5fd;box-shadow:0 0 0 2px #b8d4f0;}
+.ed:empty::before{content:attr(data-ph);color:#b5b5b5;pointer-events:none;}
+.detail-glyph.ed{min-width:1.1em;min-height:1.1em;text-align:center;}
+.ed.strokes:not(:empty)::after{content:' 畫';color:#999;}
+.add-ref{margin-top:10px;}
+.ref-edit{border:1px dashed #cfcfcf;border-radius:6px;padding:10px 12px;margin-bottom:14px;background:#fcfcfc;}
+.ref-edit .ref-cap{font-size:15.5px;margin-bottom:8px;}
+.ref-edit img{display:block;max-width:100%;width:480px;height:auto;border:1px solid #ddd;background:#fff;margin-bottom:8px;}
+.ref-tools{display:flex;gap:8px;flex-wrap:wrap;}
+.ref-tools button,.ref-tools label{font-family:inherit;font-size:13px;padding:4px 12px;border:1px solid #bdbdbd;border-radius:3px;background:#fff;cursor:pointer;}
+.ref-tools .del{color:var(--seal);border-color:var(--seal);}
+.ph-note{color:#aaa;font-size:14px;}
+.charimg-box{position:relative;display:inline-block;}
+.charimg-box img{height:96px;max-width:200px;object-fit:contain;filter:grayscale(1);}
+.charimg-box button{position:absolute;top:-8px;right:-10px;width:22px;height:22px;border-radius:50%;border:1px solid #bbb;background:#fff;cursor:pointer;}
+
+/* 檔案 / 字型庫 / 回報 面板 */
+.file-menu{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+.file-search{width:100%;max-width:420px;padding:8px 12px;border:1px solid #bdbdbd;border-radius:4px;font-family:inherit;font-size:15px;margin-bottom:14px;}
+.list-table{width:100%;max-width:980px;border-collapse:collapse;}
+.list-table th,.list-table td{padding:9px 12px;text-align:left;border-bottom:1px solid #e3e3e3;font-size:15px;}
+.list-table th{color:#777;font-size:13px;font-weight:normal;}
+.list-table tr.row:hover{background:#eef5fd;cursor:pointer;}
+.list-table .glyph-cell{font-size:30px;line-height:1.1;}
+.list-table .glyph-cell img{height:32px;object-fit:contain;filter:grayscale(1);}
+.fm-token{background:#f7f7f7;border:1px solid #e0e0e0;border-radius:6px;padding:10px 14px;margin-bottom:16px;font-size:14px;max-width:980px;}
+.fm-list{max-width:980px;border:1px solid #e0e0e0;border-radius:6px;}
+.fm-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid #eee;}
+.fm-row:last-child{border-bottom:none;}
+.fm-name{display:flex;flex-direction:column;min-width:0;}
+.fm-name b{font-size:16px;font-weight:600;}
+.fm-name small{color:#888;font-family:'Times New Roman',serif;font-size:12.5px;word-break:break-all;}
+.fm-status{font-size:13px;color:var(--jade);margin-top:2px;}
+.fm-check{display:block;font-size:12.5px;margin-top:2px;color:#888;}
+.fm-check.ok{color:var(--jade);}
+.fm-check.bad{color:var(--seal);font-weight:600;}
+.fm-act{display:flex;gap:8px;flex-shrink:0;align-items:center;}
+.fm-add{max-width:980px;margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;border:1px dashed #bdbdbd;border-radius:6px;}
+.fm-add input[type=text]{flex:1;min-width:200px;padding:8px 12px;border:1px solid #bdbdbd;border-radius:4px;font-family:inherit;font-size:15px;}
+.fm-note{max-width:980px;color:#777;font-size:13.5px;margin-top:14px;line-height:1.8;}
+.report-card{background:#fafafa;border:1px solid #e3e3e3;border-radius:8px;padding:14px 16px;margin-bottom:12px;max-width:900px;}
+.report-card .meta{font-size:12.5px;color:#888;margin-bottom:6px;}
+.report-card .txt{font-size:15px;margin-bottom:8px;}
+
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:500;}
+.modal{background:#fff;border-radius:10px;max-width:560px;width:92%;padding:24px 28px;font-family:'TW-Kai',serif;line-height:1.7;}
+.modal h3{margin:0 0 8px;font-weight:600;}
+.modal ol{padding-left:22px;font-size:14.5px;margin:8px 0 12px;}
+.modal input{width:100%;padding:9px 12px;border:1px solid #bdbdbd;border-radius:4px;font-size:14px;}
+.modal-actions{display:flex;gap:10px;margin-top:14px;}
+.modal .small{font-size:12.5px;color:#888;margin:10px 0 0;}
+.minibar{position:fixed;z-index:450;display:none;align-items:center;gap:4px;background:#fff;border:1px solid #c8c8c8;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.25);padding:4px 6px;font-family:'TW-Kai',serif;}
+.minibar select{height:28px;border:1px solid #bdbdbd;border-radius:3px;background:#fff;font-family:inherit;font-size:14px;max-width:190px;}
+.minibar button{min-width:28px;height:28px;border:1px solid transparent;background:transparent;border-radius:3px;cursor:pointer;font-family:inherit;font-size:15px;}
+.minibar button:hover{background:#e6e6e6;border-color:#c8c8c8;}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#333;color:#fff;padding:9px 18px;border-radius:6px;font-family:'TW-Kai',serif;font-size:14px;z-index:600;display:none;}
+</style>
+</head>
+<body>
+
+<div class="site-topnav">
+  <span class="site-mark" onclick="showPublicView()">僻字考究網</span>
+  <div class="nav-actions">
+    <button class="nav-btn" onclick="showPublicView()">首頁</button>
+    <span class="nav-link" onclick="showAdminView()">後臺</span>
+  </div>
+</div>
+
+<!-- ===== 首頁 ===== -->
+<div id="publicView">
+<div class="wrap">
+  <header class="hero">
+    <h1 class="title"><span class="rare-char">僻</span>字考究網</h1>
+    <p class="lede">收錄教育部《異體字字典》中未收錄之字。</p>
+    <div class="hero-seal">僻</div>
+  </header>
+
+  <div class="sync-banner" id="syncBanner" style="display:none;"></div>
+
+  <section class="search-panel">
+    <div class="search-row">
+      <input type="text" id="q-main" placeholder="輸入文字、注音、部首＋筆畫或部件組合，例如：優 / ㄧㄡ / 人17 / ⿰亻憂">
+      <button class="go-btn" onclick="runSearch()">檢索</button>
+    </div>
+    <div class="ids-symbols" id="idsSymbols"></div>
+    <div class="search-explain">
+      <p>1、檢索方式：輸入「文字」或「注音」或「部首與總筆畫數」或「符號與部件」。<br>
+      <span class="ex">（範例：欲查詢「優」時，可輸入「優」或「ㄧㄡ」或「人17」或「⿰亻憂」。）</span></p>
+      <p>2、使用部首與總筆畫數檢索時，勿以偏旁化來檢索，以免檢索不到。<br>
+      <span class="ex">（範例：請用「人」，不要用「亻」、請用「艸」，不要用「艹」等。）</span></p>
+    </div>
+  </section>
+</div>
+<footer>僻字考究網 — 資料持續增補中</footer>
+</div>
+
+<!-- ===== 檢索結果頁 ===== -->
+<div id="searchPage" style="display:none;">
+  <div class="wrap-wide charpage">
+    <button class="btn ghost back-btn" onclick="showPublicView()">← 返回檢索</button>
+    <div class="result-meta" id="resultMeta"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+
+<!-- ===== 每字獨立頁面 ===== -->
+<div id="charPage" style="display:none;">
+  <div class="wrap-wide charpage">
+    <button class="btn ghost back-btn" onclick="showPublicView()">← 返回檢索</button>
+    <div class="detail" id="charPageContent"></div>
+  </div>
+</div>
+
+<!-- 圖片放大檢視 -->
+<div class="img-lightbox" id="imgLightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <div class="lightbox-hint">滾輪縮放・拖曳移動・雙擊還原</div>
+  <div class="lightbox-stage" id="lightboxStage"><img id="lightboxImg" src="" alt="參考圖片放大"></div>
+</div>
+
+<!-- ===== 後臺 ===== -->
+<div id="adminView">
+
+  <div id="loginScreen" class="login-screen" style="display:none;">
+    <h2>後臺登入</h2>
+    <div class="login-err" id="loginErr"></div>
+    <input type="email" id="loginEmail" placeholder="管理者 Email">
+    <input type="password" id="loginPass" placeholder="密碼">
+    <button onclick="doLogin()">登入</button>
+    <span class="fp" onclick="doForgotPassword()">忘記密碼？</span>
+  </div>
+
+  <div id="adminApp" class="wd">
+    <!-- 標題列 -->
+    <div class="wd-title">
+      <div class="wd-tl">
+        <span class="wd-save" id="wdSave">自動儲存</span>
+        <button class="wd-qa" title="復原 (Ctrl+Z)" onmousedown="event.preventDefault()" onclick="cmd('undo')">↶</button>
+        <button class="wd-qa" title="取消復原 (Ctrl+Y)" onmousedown="event.preventDefault()" onclick="cmd('redo')">↷</button>
+      </div>
+      <div class="wd-tc" id="wdDocTitle">未命名 - 僻字考究網後臺</div>
+      <div class="wd-tr"><span id="wdUser"></span><button class="wd-qa" onclick="doSignOut()">登出</button></div>
+    </div>
+
+    <!-- 索引標籤 -->
+    <div class="wd-tabs" id="wdTabs">
+      <button class="wd-tab" data-tab="file" onclick="wdTab('file')">檔案</button>
+      <button class="wd-tab active" data-tab="home" onclick="wdTab('home')">常用</button>
+      <button class="wd-tab" data-tab="insert" onclick="wdTab('insert')">插入</button>
+      <button class="wd-tab" data-tab="fonts" onclick="wdTab('fonts')">字型庫</button>
+      <button class="wd-tab" data-tab="reports" onclick="wdTab('reports')">回報信箱</button>
+    </div>
+
+    <!-- 功能區 -->
+    <div class="wd-ribbon" id="ribbon">
+      <!-- 常用 -->
+      <div class="rb-pane" id="rb-home">
+        <div class="rb-group">
+          <div class="rb-body" style="flex-direction:row;align-items:flex-start;gap:8px;">
+            <button class="rb-btn rb-big" onmousedown="event.preventDefault()" onclick="doPaste()"><span style="font-size:26px;">📋</span>貼上</button>
+            <div style="display:flex;flex-direction:column;gap:2px;padding-top:4px;">
+              <button class="rb-btn" onmousedown="event.preventDefault()" onclick="cmd('cut')">✂ 剪下</button>
+              <button class="rb-btn" onmousedown="event.preventDefault()" onclick="cmd('copy')">⧉ 複製</button>
+            </div>
+          </div>
+          <div class="rb-label">剪貼簿</div>
+        </div>
+
+        <div class="rb-group">
+          <div class="rb-body">
+            <div class="rb-row">
+              <div class="fontbox">
+                <input id="fontName" readonly value="標楷體" onmousedown="event.preventDefault();toggleFontList();">
+                <button class="fb-arrow" onmousedown="event.preventDefault();toggleFontList();">▾</button>
+                <div class="fontlist" id="fontList" style="display:none;"></div>
+              </div>
+              <select class="sizesel" id="sizeSel" title="字級（px）" onchange="applySizeFromSelect(this.value)"></select>
+              <button class="rb-btn" title="放大字型" onmousedown="event.preventDefault()" onclick="stepSize(1)">A<sup>+</sup></button>
+              <button class="rb-btn" title="縮小字型" onmousedown="event.preventDefault()" onclick="stepSize(-1)">A<sup>−</sup></button>
+              <button class="rb-btn" title="清除所有格式" onmousedown="event.preventDefault()" onclick="cmd('removeFormat')">⌫</button>
+            </div>
+            <div class="rb-row">
+              <button class="rb-btn" data-state="bold" title="粗體" onmousedown="event.preventDefault()" onclick="cmd('bold')"><b>B</b></button>
+              <button class="rb-btn" data-state="italic" title="斜體" onmousedown="event.preventDefault()" onclick="cmd('italic')"><i>I</i></button>
+              <button class="rb-btn" data-state="underline" title="底線" onmousedown="event.preventDefault()" onclick="cmd('underline')"><u>U</u></button>
+              <button class="rb-btn" data-state="strikeThrough" title="刪除線" onmousedown="event.preventDefault()" onclick="cmd('strikeThrough')"><s>ab</s></button>
+              <button class="rb-btn" data-state="subscript" title="下標" onmousedown="event.preventDefault()" onclick="cmd('subscript')">x₂</button>
+              <button class="rb-btn" data-state="superscript" title="上標" onmousedown="event.preventDefault()" onclick="cmd('superscript')">x²</button>
+              <span class="rb-sep"></span>
+              <label class="rb-btn colorbtn" title="字型色彩" onmousedown="event.preventDefault()"><span id="fcSw" style="border-bottom:3px solid #d00000;line-height:1;">A</span><input type="color" id="fcIn" value="#d00000" onchange="applyColor('foreColor',this.value)"></label>
+              <label class="rb-btn colorbtn" title="醒目提示色彩" onmousedown="event.preventDefault()"><span id="hlSw" style="background:#ffff00;padding:0 4px;line-height:1.1;">ab</span><input type="color" id="hlIn" value="#ffff00" onchange="applyColor('hiliteColor',this.value)"></label>
+            </div>
+          </div>
+          <div class="rb-label">字型</div>
+        </div>
+
+        <div class="rb-group">
+          <div class="rb-body">
+            <div class="rb-row">
+              <button class="rb-btn" data-state="insertUnorderedList" title="項目符號" onmousedown="event.preventDefault()" onclick="cmd('insertUnorderedList')">• ≡</button>
+              <button class="rb-btn" data-state="insertOrderedList" title="編號" onmousedown="event.preventDefault()" onclick="cmd('insertOrderedList')">1. ≡</button>
+              <button class="rb-btn" title="減少縮排" onmousedown="event.preventDefault()" onclick="cmd('outdent')">⇤</button>
+              <button class="rb-btn" title="增加縮排" onmousedown="event.preventDefault()" onclick="cmd('indent')">⇥</button>
+            </div>
+            <div class="rb-row">
+              <button class="rb-btn" data-state="justifyLeft" title="靠左對齊" onmousedown="event.preventDefault()" onclick="cmd('justifyLeft')">☰</button>
+              <button class="rb-btn" data-state="justifyCenter" title="置中" onmousedown="event.preventDefault()" onclick="cmd('justifyCenter')">☷</button>
+              <button class="rb-btn" data-state="justifyRight" title="靠右對齊" onmousedown="event.preventDefault()" onclick="cmd('justifyRight')">☰</button>
+              <button class="rb-btn" data-state="justifyFull" title="左右對齊" onmousedown="event.preventDefault()" onclick="cmd('justifyFull')">▤</button>
+            </div>
+          </div>
+          <div class="rb-label">段落</div>
+        </div>
+      </div>
+
+      <!-- 插入 -->
+      <div class="rb-pane" id="rb-insert" style="display:none;">
+        <div class="rb-group">
+          <div class="rb-body" style="flex-direction:row;align-items:center;gap:8px;">
+            <label class="rb-btn rb-big" style="cursor:pointer;"><span style="font-size:26px;">🖼</span>圖片字形<input type="file" accept="image/*" hidden onchange="charImgPick(this)"></label>
+            <button class="rb-btn rb-big" onclick="charImgRemove()"><span style="font-size:22px;">✕</span>移除字形圖</button>
+          </div>
+          <div class="rb-label">尚未造字（以圖片代替）</div>
+        </div>
+        <div class="rb-group">
+          <div class="rb-body" style="flex-direction:row;align-items:center;gap:8px;">
+            <button class="rb-btn rb-big" onclick="addRef()"><span style="font-size:26px;">📚</span>參考文獻</button>
+          </div>
+          <div class="rb-label">文獻</div>
+        </div>
+        <div class="rb-group">
+          <div class="rb-body" style="flex-direction:row;align-items:center;gap:8px;">
+            <button class="rb-btn rb-big" onmousedown="event.preventDefault()" onclick="toggleIdsPop()"><span style="font-size:26px;">⿰</span>部件符號</button>
+          </div>
+          <div class="rb-label">符號</div>
+        </div>
+        <div class="idspop" id="idsPop"></div>
+      </div>
+    </div>
+
+    <!-- 工作區 -->
+    <div class="wd-main">
+      <!-- 文件頁面（所見即所得，與前台字條頁一致） -->
+      <div class="wd-canvas" id="viewDoc">
+        <div class="page" id="docPage">
+          <div class="detail-head">
+            <div id="edCharImgWrap"></div>
+            <div class="detail-glyph ed single" id="ed-char" contenteditable="true" spellcheck="false" data-ph="字"></div>
+          </div>
+          <table class="field-table">
+            <tr><td>注音</td><td><div class="ed single phon" id="ed-zhuyin" contenteditable="true" spellcheck="false" data-ph="（一）ㄋㄤˋ（二）ㄋㄤˊ"></div></td></tr>
+            <tr><td>漢語拼音</td><td><div class="ed single phon" id="ed-pinyin" contenteditable="true" spellcheck="false" data-ph="（一）nàng（二）náng"></div></td></tr>
+            <tr><td>部首</td><td><div class="ed single" id="ed-radical" contenteditable="true" spellcheck="false" data-ph="例：鼻"></div></td></tr>
+            <tr><td>總筆畫數</td><td><div class="ed single strokes" id="ed-strokes" contenteditable="true" spellcheck="false" data-ph="例：36"></div></td></tr>
+            <tr><td>表意描述字元</td><td><div class="ed single" id="ed-ids" contenteditable="true" spellcheck="false" data-ph="例：⿰言龍"></div></td></tr>
+            <tr><td>釋義</td><td class="def-cell"><div class="ed" id="ed-def" contenteditable="true" spellcheck="false" data-ph="在這裡輸入釋義；框選文字後，可在上方「字型」欄選擇字型，逐字套用。"></div></td></tr>
+            <tr><td>參考文獻</td><td class="def-cell"><div id="edRefs"></div><button class="btn add-ref" onclick="addRef()">＋ 新增參考文獻</button></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 檔案 -->
+      <div class="wd-panel" id="viewFile" style="display:none;">
+        <h2>檔案</h2>
+        <div class="file-menu">
+          <button class="btn primary" onclick="newEntry();wdTab('home')">＋ 新增字條</button>
+          <button class="btn" onclick="exportData()">匯出備份（JSON）</button>
+          <button class="btn" style="color:var(--seal);border-color:var(--seal);" onclick="deleteCurrent()">刪除目前開啟的字條</button>
+        </div>
+        <input class="file-search" id="fileSearch" placeholder="搜尋字條（文字／拼音／部首）" oninput="renderFileList()">
+        <table class="list-table">
+          <thead><tr><th></th><th>字</th><th>拼音</th><th>部首</th><th>筆畫</th></tr></thead>
+          <tbody id="fileBody"></tbody>
+        </table>
+      </div>
+
+      <!-- 字型庫 -->
+      <div class="wd-panel" id="viewFonts" style="display:none;">
+        <h2>字型庫</h2>
+        <div class="fm-token" id="fmToken"></div>
+        <div style="margin:0 0 12px;"><button class="btn primary" onclick="checkAllFonts()">檢查所有字型（檔案是否存在＋瀏覽器能否載入）</button></div>
+        <div class="fm-list" id="fmList"></div>
+        <div class="fm-add">
+          <b>新增字型</b>
+          <input type="text" id="fmNewName" placeholder="字型名稱（顯示在字型選單裡，例如：某某楷體）">
+          <input type="file" id="fmNewFile" hidden accept=".woff2,.woff,.ttf,.otf,.ttc" onchange="addFontPicked(this)">
+          <button class="btn primary" onclick="addFontClick()">選擇檔案並上傳</button>
+        </div>
+        <div class="fm-note">
+          ・左側是字型名稱，右側「上傳」可換上新的字型檔（字的碼位不變，上傳完成後前後台會自動改用新字型，已套用該字型的文字不用重新套用）。<br>
+          ・新增的字型會立刻出現在「常用」索引標籤的字型選單中，框選文字後選它即可套用。<br>
+          ・直接選您電腦裡的原始字型檔即可（.ttf／.otf／.ttc／.woff／.woff2）。網頁會在您的瀏覽器裡自動轉成較小的 WOFF 再上傳；.ttc（字型集合，如文津明朝）會讓您選擇要用哪一個字面。上傳後網站需要 1～3 分鐘部署，畫面會顯示進度。
+        </div>
+      </div>
+
+      <!-- 回報信箱 -->
+      <div class="wd-panel" id="viewReports" style="display:none;">
+        <h2>回報信箱</h2>
+        <div class="file-menu">
+          <button class="btn" onclick="renderReports()">重新整理</button>
+          <button class="btn" onclick="clearReports()">清空信箱</button>
+        </div>
+        <div id="reportsBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GitHub 權杖設定 -->
+<div class="modal-bg" id="ghModal">
+  <div class="modal">
+    <h3>設定 GitHub 權杖</h3>
+    <div style="font-size:14.5px;">上傳字型檔需要把檔案寫進您的 GitHub 專案（JUNBIN0913／pitsikhautsiuuang）。請建立一把只限這個專案的權杖：</div>
+    <ol>
+      <li>GitHub 右上頭像 → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token</li>
+      <li>Repository access 選 <b>Only select repositories</b> → 選 <b>pitsikhautsiuuang</b></li>
+      <li>Permissions → Repository permissions → <b>Contents</b> 設為 <b>Read and write</b></li>
+      <li>產生後複製權杖（只會顯示一次），貼到下方</li>
+    </ol>
+    <input type="password" id="ghTokenIn" placeholder="github_pat_…">
+    <div class="modal-actions"><button class="btn primary" onclick="saveGhToken()">儲存</button><button class="btn" onclick="closeGh()">取消</button></div>
+    <p class="small">權杖只存在這台電腦的瀏覽器裡（localStorage），不會寫進網站或資料庫。</p>
+  </div>
+</div>
+<div class="minibar" id="miniBar" onmousedown="if(!event.target.closest('select'))event.preventDefault()">
+  <select id="miniFont" onchange="miniFontChange(this)"></select>
+  <button title="粗體" onclick="cmd('bold')"><b>B</b></button>
+  <button title="斜體" onclick="cmd('italic')"><i>I</i></button>
+  <button title="底線" onclick="cmd('underline')"><u>U</u></button>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- Firebase compat SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+/* ====================== 設定 ====================== */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB75GmqeWawtio5jgq6EOFOqSj4WUjMBrc",
+  authDomain: "pizikaojiuwang.firebaseapp.com",
+  projectId: "pizikaojiuwang",
+  storageBucket: "pizikaojiuwang.firebasestorage.app",
+  messagingSenderId: "743644687075",
+  appId: "1:743644687075:web:a43926efceb158b3bbb3d6"
+};
+const GH = {owner:'JUNBIN0913', repo:'pitsikhautsiuuang', branch:'main'};   // 字型檔上傳目標（GitHub 專案）
+firebase.initializeApp(FIREBASE_CONFIG);
+const db = firebase.firestore();
+const auth = firebase.auth();
+
+/* ====================== 工具 ====================== */
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+function escHtml(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+let toastTimer=null;
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.style.display='none',2800); }
+function compressImage(file, maxDim, quality){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      const img = new Image();
+      img.onload = ()=>{
+        let w = img.width, h = img.height;
+        if(w > maxDim || h > maxDim){
+          if(w > h){ h = Math.round(h * maxDim / w); w = maxDim; } else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject; img.src = reader.result;
+    };
+    reader.onerror = reject; reader.readAsDataURL(file);
+  });
+}
+const CN_NUM = ['一','二','三','四','五','六','七','八','九','十'];
+function parseEnumField(text){
+  if(!text) return [];
+  const parts = text.split(/（[一二三四五六七八九十]+）/).map(s=>s.trim()).filter(Boolean);
+  if(parts.length) return parts;
+  return text.trim() ? [text.trim()] : [];
+}
+function formatEnumField(arr){ return (arr||[]).map((v,i)=>`（${CN_NUM[i]||(i+1)}）${v}`).join(''); }
+
+/* ====================== HTML 清理（只保留安全的格式） ====================== */
+const OK_TAGS = new Set(['SPAN','B','STRONG','I','EM','U','S','STRIKE','SUB','SUP','BR','P','DIV','UL','OL','LI','BLOCKQUOTE']);
+function cleanStyle(style){
+  const out=[];
+  (style||'').split(';').forEach(decl=>{
+    const i=decl.indexOf(':'); if(i<0) return;
+    const p=decl.slice(0,i).trim().toLowerCase(), v=decl.slice(i+1).trim();
+    let ok=false;
+    if(p==='font-family') ok=/^[\w\s,'"\-]+$/.test(v);
+    else if(p==='font-size') ok=/^\d+(\.\d+)?(px|pt|em|rem|%)$/.test(v);
+    else if(p==='color'||p==='background-color') ok=/^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\)|[a-z]+)$/i.test(v);
+    else if(p==='font-weight') ok=/^(bold|normal|\d{3})$/.test(v);
+    else if(p==='font-style') ok=/^(italic|normal)$/.test(v);
+    else if(p==='text-decoration'||p==='text-decoration-line') ok=/^[a-z\s-]+$/.test(v);
+    else if(p==='text-align') ok=/^(left|right|center|justify)$/.test(v);
+    if(ok) out.push(p+':'+v);
+  });
+  return out.join(';');
+}
+function sanitizeHtml(html){
+  const tpl=document.createElement('template'); tpl.innerHTML=html||'';
+  (function walk(node){
+    [...node.childNodes].forEach(ch=>{
+      if(ch.nodeType===8){ ch.remove(); return; }
+      if(ch.nodeType!==1) return;
+      let tag=ch.tagName, styleAttr=ch.getAttribute('style')||'';
+      if(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','LINK','META','IMG','SVG'].includes(tag)){ ch.remove(); return; }
+      if(tag==='FONT'){
+        const face=ch.getAttribute('face'), color=ch.getAttribute('color');
+        const sp=document.createElement('span');
+        while(ch.firstChild) sp.appendChild(ch.firstChild);
+        ch.replaceWith(sp);
+        styleAttr=(face?`font-family:${face};`:'')+(color?`color:${color};`:'')+styleAttr;
+        ch=sp; tag='SPAN';
+      }
+      if(!OK_TAGS.has(tag)){ walk(ch); ch.replaceWith(...ch.childNodes); return; }
+      [...ch.attributes].forEach(a=>ch.removeAttribute(a.name));
+      const clean=cleanStyle(styleAttr); if(clean) ch.setAttribute('style',clean);
+      walk(ch);
+    });
+  })(tpl.content);
+  return tpl.innerHTML;
+}
+
+/* ====================== 字型庫（登錄表） ====================== */
+const DEFAULT_FONTS = [
+  {name:'標楷體（edukai 5.1，網站基礎字型）', family:'TW-Kai', file:'fonts/edukai-5_1.woff2'},
+  {name:'標楷體（edukai 4.0）', family:'TW-Kai-40', file:'fonts/edukai-4_0.woff2'},
+  {name:'標楷體（TW-Kai-98 舊版）', family:'TW-Kai-98', file:'fonts/TW-Kai-98_1.woff2'},
+  {name:'TW-Kai-Plus（增補字）', family:'TW-Kai-Plus', file:'fonts/TW-Kai-Plus-98_1.woff2'},
+  {name:'TW-Kai-ExtB（擴展區 B）', family:'TW-Kai-ExtB', file:'fonts/TW-Kai-Ext-B-98_1.woff2'},
+  {name:'Nom Na Tong（喃字）', family:'NomNaTong', file:'fonts/NomNaTong-Regular.woff2'},
+  {name:'文津明朝 Plane0', family:'WenJinMincho', file:'fonts/WenJinMincho-Plane0.woff2'},
+  {name:'文津明朝 Plane2', family:'WenJinMincho-Plane2', file:'fonts/WenJinMincho-Plane2.woff2'},
+  {name:'文津明朝 Plane3', family:'WenJinMincho-Plane3', file:'fonts/WenJinMincho-Plane3.woff2'}
+];
+const DEFAULT_FAMILIES = new Set(DEFAULT_FONTS.map(f=>f.family));
+const LEGACY_FONT_MAP = {'tw-kai':'TW-Kai','tw-kai-98':'TW-Kai-98','tw-kai-plus':'TW-Kai-Plus','tw-kai-ext-b':'TW-Kai-ExtB','nomnatong':'NomNaTong','wenjinmincho':'WenJinMincho','wenjinmincho-p3':'WenJinMincho-Plane3','wenjinmincho-p2':'WenJinMincho-Plane2'};
+let FONTS = DEFAULT_FONTS.map(f=>({...f, builtin:true}));
+function fontFormat(file){ const e=((file||'').split('?')[0].split('.').pop()||'').toLowerCase(); return ({woff2:'woff2',woff:'woff',ttf:'truetype',otf:'opentype'})[e]||'woff2'; }
+/* 拼音字母（A–Z、a–z、帶調號的拉丁字母、組合調號）一律用 Times New Roman：
+   每個字型家族都另外宣告一個「只負責拉丁字母」的 @font-face（放在最後，優先權最高），所以不論套用哪個字型，拼音字母都是泰晤士 */
+const LATIN_RANGE='U+0041-005A,U+0061-007A,U+00C0-02AF,U+0300-036F,U+1E00-1EFF';
+const TNR_SRC="local('Times New Roman'),local('TimesNewRomanPSMT'),local('TimesNewRoman'),local('Liberation Serif'),local('Tinos')";
+function applyFontCSS(){
+  let css='';
+  FONTS.forEach(f=>{
+    if(f.v || !DEFAULT_FAMILIES.has(f.family)){
+      css+=`@font-face{font-family:'${f.family}';src:url('${f.file}${f.v?'?v='+f.v:''}') format('${fontFormat(f.file)}');font-display:swap;}\n`;
+    }
+  });
+  const kai=FONTS.find(f=>f.family==='TW-Kai');
+  if(kai && kai.v){
+    css+=`@font-face{font-family:'AutoMix';src:url('${kai.file}?v=${kai.v}') format('${fontFormat(kai.file)}');unicode-range:U+02B0-02FF,U+0370-1DFF,U+1F00-10FFFF;font-display:swap;}\n`;
+  }
+  FONTS.forEach(f=>{ css+=`@font-face{font-family:'${f.family}';src:${TNR_SRC};unicode-range:${LATIN_RANGE};}\n`; });
+  let st=$('dynFonts'); if(!st){ st=document.createElement('style'); st.id='dynFonts'; document.head.appendChild(st); }
+  st.textContent=css;
+}
+function mergeRegistry(docs,fromCache){
+  if(!fromCache){ try{ localStorage.setItem('fontRegCache',JSON.stringify(docs)); }catch(e){} }
+  const map=new Map(DEFAULT_FONTS.map(f=>[f.family,{...f,builtin:true}]));
+  docs.forEach(d=>{ if(!d||!d.family) return; const prev=map.get(d.family)||{}; map.set(d.family,{...prev,...d,builtin:!!prev.builtin}); });
+  FONTS=[...map.values()];
+  applyFontCSS(); renderFontDropdown(); renderFontManager();
+}
+let registryErr='';
+try{ const c=JSON.parse(localStorage.getItem('fontRegCache')||'null'); if(c) mergeRegistry(c,true); }catch(e){}
+applyFontCSS();
+db.collection('fonts').onSnapshot(s=>{ registryErr=''; mergeRegistry(s.docs.map(d=>d.data())); }, err=>{ registryErr=err.message; console.warn('字型登錄表暫時無法讀取，使用預設字型：', err.message); if(typeof renderFontManager==='function') renderFontManager(); });
+function legacyFamily(key){ return LEGACY_FONT_MAP[key]||''; }
+
+/* 字條資料 → 要顯示的 HTML（相容舊資料） */
+function headInner(d){
+  if(d.charHtml) return sanitizeHtml(d.charHtml);
+  const fam=legacyFamily(d.font), t=escHtml(d.char||'□');
+  return (fam && fam!=='TW-Kai') ? `<span style="font-family:'${fam}',serif;">${t}</span>` : t;
+}
+function richOr(d, htmlKey, fallbackText){ return d[htmlKey] ? sanitizeHtml(d[htmlKey]) : escHtml(fallbackText||''); }
+
+/* ====================== 路由 ====================== */
+let adminReady=false;
+function applyRoute(){
+  const hash = location.hash;
+  const mChar = hash.match(/^#c\/(.+)$/), mSearch = hash.match(/^#s\/(.*)$/);
+  ['publicView','adminView','charPage','searchPage'].forEach(id=>$(id).style.display='none');
+  if(hash==='#admin'){
+    $('adminView').style.display='block';
+    if(auth.currentUser){ $('loginScreen').style.display='none'; $('adminApp').style.display='flex'; initAdmin(auth.currentUser); }
+    else { $('loginScreen').style.display='block'; $('adminApp').style.display='none'; }
+  } else if(mChar){
+    $('charPage').style.display='block'; renderCharPage(decodeURIComponent(mChar[1]));
+  } else if(mSearch){
+    $('searchPage').style.display='block'; document.title='僻字考究網 · 檢索結果'; performSearch(decodeURIComponent(mSearch[1]));
+  } else {
+    $('publicView').style.display='block'; document.title='僻字考究網';
+  }
+}
+function showAdminView(){ location.hash='admin'; applyRoute(); }
+function showPublicView(){ if(location.hash){ history.replaceState(null,'',location.pathname+location.search); } applyRoute(); }
+function showCharPage(id){ location.hash='c/'+encodeURIComponent(id); applyRoute(); }
+window.addEventListener('hashchange', applyRoute);
+
+/* ====================== 資料載入（前後台共用，即時同步） ====================== */
+let DATA = [], gotSnap=false;
+setTimeout(()=>{ if(!gotSnap){ const b=$('syncBanner'); b.style.display='block'; b.textContent='⚠ 暫時連不上資料庫。常見原因：瀏覽器的廣告阻擋／隱私外掛擋下了 firestore.googleapis.com，請對本網站暫停外掛後重新整理。'; } },10000);
+db.collection('characters').onSnapshot(snap=>{
+  gotSnap=true; $('syncBanner').style.display='none';
+  DATA = snap.docs.map(d=>({id:d.id, ...d.data()}));
+  if(adminReady) renderFileList();
+  refreshCharPageIfActive(); refreshSearchPageIfActive();
+}, err=>{
+  $('grid').innerHTML='<div class="empty">無法連接資料庫，請確認 Firestore 安全規則允許讀取 characters。</div>';
+  console.error(err);
+});
+function refreshCharPageIfActive(){ const m=location.hash.match(/^#c\/(.+)$/); if(m) renderCharPage(decodeURIComponent(m[1])); }
+function refreshSearchPageIfActive(){ const m=location.hash.match(/^#s\/(.*)$/); if(m) performSearch(decodeURIComponent(m[1])); }
+
+/* ====================== 前台：檢索 ====================== */
+const IDS_PICKER_CHARS = '⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻⿼⿽⿾⿿㇯'.split('');
+$('idsSymbols').innerHTML = IDS_PICKER_CHARS.map(ch=>`<button type="button" onclick="insertIdsChar('${ch}')">${ch}</button>`).join('');
+function insertIdsChar(ch){
+  const input=$('q-main');
+  const s=input.selectionStart!=null?input.selectionStart:input.value.length, e=input.selectionEnd!=null?input.selectionEnd:input.value.length;
+  input.value=input.value.slice(0,s)+ch+input.value.slice(e); input.focus(); input.selectionStart=input.selectionEnd=s+ch.length;
+}
+function stripTone(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[1-5]/g,'').trim(); }
+const RX_IDS=/[\u2FF0-\u2FFB]/, RX_ZHUYIN=/^[\u3105-\u312f\u02d9\u02ca\u02cb\u02c7\s]+$/, RX_RADSTROKE=/^([^\d\s]{1,3})\s*(\d{1,3})$/;
+function runSearch(){
+  const raw=($('q-main').value||'').trim();
+  if(raw && !(RX_IDS.test(raw)||RX_ZHUYIN.test(raw)||RX_RADSTROKE.test(raw))){
+    const exact=DATA.find(d=>d.char===raw);
+    if(exact){ showCharPage(exact.id); return; }
+  }
+  location.hash='s/'+encodeURIComponent(raw); applyRoute();
+}
+$('q-main').addEventListener('keydown', e=>{ if(e.key==='Enter') runSearch(); });
+function performSearch(raw){
+  raw=(raw||'').trim(); let results=DATA;
+  if(raw){
+    if(RX_IDS.test(raw)) results=DATA.filter(d=>(d.ids||'').includes(raw));
+    else if(RX_ZHUYIN.test(raw)) results=DATA.filter(d=>(d.zhuyin||[]).some(z=>z.includes(raw)));
+    else if(RX_RADSTROKE.test(raw)){ const m=raw.match(RX_RADSTROKE); results=DATA.filter(d=>d.radical===m[1] && d.totalStrokes===parseInt(m[2])); }
+    else results=DATA.filter(d=>(d.char||'').includes(raw)||(d.zhuyin||[]).some(z=>z.includes(raw))||(d.pinyin||[]).some(p=>stripTone(p).includes(stripTone(raw)))||(d.radical||'').includes(raw)||(d.definition||'').replace(/<[^>]+>/g,'').includes(raw));
+  }
+  renderGrid(results);
+}
+function renderGrid(list){
+  const grid=$('grid'); $('resultMeta').textContent=`共 ${list.length} 筆結果`;
+  if(!list.length){ grid.innerHTML='<div class="empty">查無符合條件的字，換個關鍵字試試。</div>'; return; }
+  grid.innerHTML=list.map(d=>`
+    <div class="card" onclick="showCharPage('${d.id}')">
+      <div class="stroke-seal">${d.totalStrokes||0}</div>
+      ${d.charImage?`<img class="glyph-img" src="${d.charImage}" alt="未造字">`:`<div class="glyph">${headInner(d)}</div>`}
+      <div class="py">${escHtml((d.pinyin||[]).join('、'))}</div>
+      <div class="zy">${escHtml((d.zhuyin||[]).join('、'))}</div>
+    </div>`).join('');
+}
+
+/* ====================== 前台：每字獨立頁面 ====================== */
+function renderCharPage(id){
+  const box=$('charPageContent');
+  if(DATA.length===0){ box.innerHTML='<div style="padding:40px;text-align:center;color:var(--stone);">資料讀取中…</div>'; return; }
+  const d=DATA.find(x=>x.id===id);
+  if(!d){ box.innerHTML='<div style="padding:40px;text-align:center;color:var(--stone);">找不到這個字，可能已被移除。</div>'; document.title='僻字考究網'; return; }
+  document.title=(d.char||'未造字')+' - 僻字考究網';
+  const refsHtml=(d.references&&d.references.length)
+    ? d.references.map(r=>`<div class="ref-item"><div>${sanitizeHtml(r.caption||'')}</div>${r.img?`<img src="${r.img}" alt="參考圖片" onclick="openLightbox('${r.img}')">`:''}</div>`).join('')
+    : '（尚無參考文獻圖片）';
+  const zy=d.zhuyinHtml?sanitizeHtml(d.zhuyinHtml):escHtml((d.zhuyin||[]).join('、'));
+  const py=d.pinyinHtml?sanitizeHtml(d.pinyinHtml):escHtml((d.pinyin||[]).join('、'));
+  const st=d.strokesHtml?sanitizeHtml(d.strokesHtml):escHtml(String(d.totalStrokes||0));
+  box.innerHTML=`
+    <div class="detail-head">
+      ${d.charImage?`<div><div class="pending-badge">尚未造字，暫以圖片呈現</div><br><img class="detail-glyph-img" src="${d.charImage}" alt="未造字"></div>`:`<div class="detail-glyph">${headInner(d)}</div>`}
+    </div>
+    <table class="field-table">
+      <tr><td>注音</td><td class="phon">${zy}</td></tr>
+      <tr><td>漢語拼音</td><td class="phon">${py}</td></tr>
+      <tr><td>部首</td><td>${richOr(d,'radicalHtml',d.radical)}</td></tr>
+      <tr><td>總筆畫數</td><td>${st} 畫</td></tr>
+      <tr><td>表意描述字元</td><td>${richOr(d,'idsHtml',d.ids)}</td></tr>
+      <tr><td>釋義</td><td class="def-cell">${sanitizeHtml(d.definition||'')}</td></tr>
+      <tr><td>參考文獻</td><td class="def-cell">${refsHtml}</td></tr>
+    </table>
+    <div class="report-toggle">
+      <button class="report-btn" onclick="toggleReport()">回報此字資料問題</button>
+      <div class="report-form" id="reportForm">
+        <input type="text" id="rep-contact" placeholder="聯絡方式（選填，Email 或其他）">
+        <textarea id="rep-text" rows="3" placeholder="請描述您發現的問題，例如讀音、釋義或字形有誤…"></textarea>
+        <button onclick="submitReport('${d.id}','${(d.char||'').replace(/'/g,"\\'")}')">送出回報</button>
+        <div class="report-status" id="repStatus"></div>
+      </div>
+    </div>`;
+}
+function toggleReport(){ $('reportForm').classList.toggle('show'); }
+function submitReport(charId, charText){
+  const contact=$('rep-contact').value.trim(), text=$('rep-text').value.trim(), st=$('repStatus');
+  if(!text){ st.textContent='請先填寫問題描述。'; return; }
+  db.collection('reports').add({charId,char:charText,contact,text,time:new Date().toISOString(),resolved:false})
+    .then(()=>{ st.textContent='已送出，感謝您的回報！'; }).catch(err=>{ st.textContent='送出失敗，請稍後再試。'; console.error(err); });
+  $('rep-text').value='';
+}
+
+/* 圖片放大檢視 */
+let lbScale=1, lbX=0, lbY=0, lbDragging=false, lbStartX=0, lbStartY=0;
+function openLightbox(src){ $('lightboxImg').src=src; lbScale=1; lbX=0; lbY=0; updateLb(); $('imgLightbox').classList.add('show'); }
+function closeLightbox(){ $('imgLightbox').classList.remove('show'); }
+function updateLb(){ $('lightboxImg').style.transform=`translate(${lbX}px, ${lbY}px) scale(${lbScale})`; }
+(function(){
+  const stage=$('lightboxStage');
+  stage.addEventListener('wheel',e=>{ e.preventDefault(); lbScale=Math.min(6,Math.max(0.5,lbScale+(e.deltaY<0?0.15:-0.15))); updateLb(); },{passive:false});
+  stage.addEventListener('mousedown',e=>{ lbDragging=true; lbStartX=e.clientX-lbX; lbStartY=e.clientY-lbY; stage.classList.add('dragging'); });
+  window.addEventListener('mousemove',e=>{ if(!lbDragging) return; lbX=e.clientX-lbStartX; lbY=e.clientY-lbStartY; updateLb(); });
+  window.addEventListener('mouseup',()=>{ lbDragging=false; stage.classList.remove('dragging'); });
+  stage.addEventListener('dblclick',()=>{ lbScale=1; lbX=0; lbY=0; updateLb(); });
+})();
+
+/* ====================== 後臺：登入 ====================== */
+function doLogin(){
+  auth.signInWithEmailAndPassword($('loginEmail').value.trim(), $('loginPass').value)
+    .catch(err=>{ $('loginErr').style.color='var(--seal)'; $('loginErr').textContent='登入失敗：'+err.message; });
+}
+function doForgotPassword(){
+  const email=$('loginEmail').value.trim();
+  if(!email){ $('loginErr').textContent='請先輸入 Email 再點選忘記密碼。'; return; }
+  auth.sendPasswordResetEmail(email)
+    .then(()=>{ $('loginErr').style.color='var(--jade)'; $('loginErr').textContent='已寄送密碼重設信到 '+email; })
+    .catch(err=>{ $('loginErr').style.color='var(--seal)'; $('loginErr').textContent='寄送失敗：'+err.message; });
+}
+function doSignOut(){ flushSave().finally(()=>auth.signOut()); }
+auth.onAuthStateChanged(user=>{ if(location.hash==='#admin') applyRoute(); });
+
+/* ====================== 後臺：Word 風格編輯器 ====================== */
+let curId=null, refsState=[], charImg='', dirty=false, loading=false, saveTimer=null;
+const SIZES=[12,14,16,18,20,22,24,28,32,36,48,64,72,96,130,160,200];
+
+function initAdmin(user){
+  $('wdUser').textContent=user.email||'';
+  if(adminReady) return;
+  adminReady=true;
+  renderFontDropdown();
+  $('sizeSel').innerHTML=SIZES.map(s=>`<option value="${s}">${s}</option>`).join('');
+  $('idsPop').innerHTML=IDS_PICKER_CHARS.map(ch=>`<button type="button" onmousedown="event.preventDefault()" onclick="insertAtCaret('${ch}')">${ch}</button>`).join('');
+  bindEditor();
+  renderFileList();
+  newEntry();
+  wdTab('home');
+}
+
+/* ---- 索引標籤 ---- */
+function wdTab(name){
+  document.querySelectorAll('.wd-tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+  const isDoc=(name==='home'||name==='insert');
+  $('ribbon').style.display=isDoc?'block':'none';
+  $('rb-home').style.display=name==='home'?'flex':'none';
+  $('rb-insert').style.display=name==='insert'?'flex':'none';
+  $('viewDoc').style.display=isDoc?'block':'none';
+  $('viewFile').style.display=name==='file'?'block':'none';
+  $('viewFonts').style.display=name==='fonts'?'block':'none';
+  $('viewReports').style.display=name==='reports'?'block':'none';
+  hideFontList(); $('idsPop').style.display='none';
+  if(name==='file'){ flushSave().then(renderFileList); }
+  if(name==='fonts'){ renderFontManager(); FONTS.forEach(f=>checkFontFile(f)); }
+  if(name==='reports') renderReports();
+}
+
+/* ---- 選取範圍管理（讓按鈕／下拉選單操作時不會失去選取） ---- */
+let savedRange=null, activeHost=null;
+function hostOf(node){ const el=node&&(node.nodeType===1?node:node.parentElement); return el?el.closest('.ed'):null; }
+document.addEventListener('selectionchange',()=>{
+  const sel=getSelection(); if(!sel.rangeCount) return;
+  const r=sel.getRangeAt(0), host=hostOf(r.commonAncestorContainer);
+  if(host && $('docPage').contains(host)){ savedRange=r.cloneRange(); activeHost=host; updateRibbonState(); }
+});
+function ensureSel(){
+  if(!savedRange||!activeHost||!document.body.contains(activeHost)) return false;
+  if(document.activeElement!==activeHost) activeHost.focus();
+  const sel=getSelection(); sel.removeAllRanges(); sel.addRange(savedRange); return true;
+}
+function afterEdit(){ markDirty(); updateRibbonState(); }
+function cmd(c,v){
+  if(c==='undo'){ histUndo(); return; }
+  if(c==='redo'){ histRedo(); return; }
+  if(!ensureSel()){ toast('請先在頁面中點選或框選要編輯的文字'); return; }
+  document.execCommand('styleWithCSS',false,false);
+  document.execCommand(c,false,v||null);
+  afterEdit();
+}
+function doPaste(){
+  if(!navigator.clipboard||!navigator.clipboard.readText){ toast('請改用 Ctrl+V 貼上'); return; }
+  navigator.clipboard.readText().then(t=>{ if(ensureSel()){ document.execCommand('insertText',false,t); afterEdit(); } else toast('請先點選要貼上的位置'); })
+    .catch(()=>toast('瀏覽器未允許讀取剪貼簿，請改用 Ctrl+V'));
+}
+function insertAtCaret(ch){ if(ensureSel()){ document.execCommand('insertText',false,ch); afterEdit(); } else toast('請先點選要插入符號的位置'); }
+function toggleIdsPop(){ const p=$('idsPop'); p.style.left='260px'; p.style.display=p.style.display==='grid'?'none':'grid'; }
+
+/* ---- 字型（框選文字 → 選字型 → 立即套用；儲存後前台即時同步） ---- */
+function renderFontDropdown(){
+  const items=FONTS.map(f=>({n:f.name,f:f.family})).concat([{n:'Times New Roman（拉丁字母／拼音）',f:'Times New Roman'}]);
+  $('miniFont').innerHTML='<option value="">字型…</option>'+items.map(x=>`<option value="${x.f}">${escHtml(x.n)}</option>`).join('');
+  $('fontList').innerHTML=items.map(x=>`<div class="fl-item" onmousedown="event.preventDefault();applyFontFamily('${x.f}');hideFontList();"><span>${escHtml(x.n)}</span><small>${x.f}</small></div>`).join('');
+}
+function toggleFontList(){ const l=$('fontList'); l.style.display=l.style.display==='none'?'block':'none'; }
+function hideFontList(){ $('fontList').style.display='none'; }
+/* 把樣式套到目前框選的文字（單字、整行、跨行都可）。不依賴瀏覽器內建指令，逐段文字包上 <span style="…"> */
+function applyStyle(prop,val){
+  if(!ensureSel()){ toast('請先在頁面中框選要變更的文字'); return false; }
+  const range=getSelection().getRangeAt(0);
+  if(range.collapsed){ toast('請先框選文字（單一個字或整行都可以），再選擇'); return false; }
+  const host=activeHost; histPush();
+  let sc=range.startContainer, so=range.startOffset, ec=range.endContainer, eo=range.endOffset;
+  if(ec.nodeType===3 && eo<ec.length) ec.splitText(eo);
+  if(sc.nodeType===3 && so>0){ const n=sc.splitText(so); range.setStart(n,0); }
+  const root=range.commonAncestorContainer.nodeType===1?range.commonAncestorContainer:range.commonAncestorContainer.parentNode;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), nodes=[]; let nd;
+  while((nd=walker.nextNode())){ if(nd.length && range.intersectsNode(nd)) nodes.push(nd); }
+  if(!nodes.length){ toast('框選範圍內沒有文字'); return false; }
+  const touched=[];
+  nodes.forEach(t=>{
+    const p=t.parentNode;
+    if(p!==host && p.tagName==='SPAN' && p.childNodes.length===1){ p.style.setProperty(prop,val); touched.push(p); }
+    else { const sp=document.createElement('span'); sp.style.setProperty(prop,val); p.insertBefore(sp,t); sp.appendChild(t); touched.push(sp); }
+  });
+  const rr=document.createRange(); rr.setStartBefore(touched[0]); rr.setEndAfter(touched[touched.length-1]);
+  const sel=getSelection(); sel.removeAllRanges(); sel.addRange(rr); savedRange=rr.cloneRange(); activeHost=host;
+  afterEdit(); histPush(); showMini();
+  return true;
+}
+function applyFontFamily(family){ if(applyStyle('font-family',`'${family}', serif`)) probeFont(family); }
+function applySize(px){ applyStyle('font-size',px+'px'); }
+function applySizeFromSelect(v){ applySize(parseInt(v)); }
+function miniFontChange(sel){ const v=sel.value; sel.selectedIndex=0; if(v) applyFontFamily(v); }
+function stepSize(dir){
+  if(!savedRange) { toast('請先框選文字'); return; }
+  const el=savedRange.startContainer.nodeType===1?savedRange.startContainer:savedRange.startContainer.parentElement;
+  const cur=Math.round(parseFloat(getComputedStyle(el).fontSize))||16;
+  let next=cur;
+  if(dir>0){ next=SIZES.find(s=>s>cur)||cur+8; } else { next=[...SIZES].reverse().find(s=>s<cur)||Math.max(8,cur-2); }
+  applySize(next);
+}
+function applyColor(kind,val){
+  if(applyStyle(kind==='foreColor'?'color':'background-color',val)){
+    if(kind==='foreColor') $('fcSw').style.borderBottomColor=val; else $('hlSw').style.background=val;
+  }
+}
+function updateRibbonState(){
+  if(!savedRange||!activeHost) return;
+  const node=savedRange.startContainer, el=node.nodeType===1?node:node.parentElement; if(!el) return;
+  const cs=getComputedStyle(el);
+  const first=(cs.fontFamily.split(',')[0]||'').replace(/["']/g,'').trim();
+  const f=FONTS.find(x=>x.family===first);
+  $('fontName').value=f?f.name:(first==='AutoMix'?'自動（注音／拼音）':first);
+  const px=Math.round(parseFloat(cs.fontSize));
+  if(px){ const sel=$('sizeSel'); if(![...sel.options].some(o=>+o.value===px)){ const o=document.createElement('option'); o.value=px; o.textContent=px; sel.appendChild(o); } sel.value=px; }
+  document.querySelectorAll('[data-state]').forEach(b=>{ let on=false; try{ on=document.queryCommandState(b.dataset.state); }catch(e){} b.classList.toggle('on',on); });
+}
+
+/* ---- 復原／取消復原（整頁快照；Ctrl+Z／Ctrl+Y 也適用） ---- */
+const HOSTS=['ed-char','ed-zhuyin','ed-pinyin','ed-radical','ed-strokes','ed-ids','ed-def'];
+let hist=[], histIdx=-1, histTimer=null, restoring=false;
+function snapshot(){
+  syncRefs();
+  const f={}; HOSTS.forEach(id=>f[id]=$(id).innerHTML);
+  const refs=refsState.map(r=>({img:r.img,caption:r.caption}));
+  return {key:HOSTS.map(id=>f[id]).join('\u0001')+'\u0002'+charImg.length+'\u0002'+refs.map(r=>r.caption+'|'+r.img.length).join('\u0003'), f, charImg, refs};
+}
+function histReset(){ clearTimeout(histTimer); hist=[snapshot()]; histIdx=0; }
+function histPush(){
+  clearTimeout(histTimer);
+  const s=snapshot(); if(hist[histIdx] && hist[histIdx].key===s.key) return;
+  hist=hist.slice(0,histIdx+1); hist.push(s); if(hist.length>120) hist.shift(); histIdx=hist.length-1;
+}
+function histSoon(){ clearTimeout(histTimer); histTimer=setTimeout(histPush,500); }
+function histRestore(o){
+  restoring=true;
+  HOSTS.forEach(id=>$(id).innerHTML=o.f[id]);
+  charImg=o.charImg; refsState=o.refs.map(r=>({img:r.img,caption:r.caption}));
+  renderCharImg(); renderRefs(); updateDocTitle(); savedRange=null; activeHost=null; hideMini();
+  restoring=false; dirty=true; setSave('編輯中…'); clearTimeout(saveTimer); saveTimer=setTimeout(saveNow,1000);
+}
+function histUndo(){ histPush(); if(histIdx>0){ histIdx--; histRestore(hist[histIdx]); } else toast('沒有可復原的動作'); }
+function histRedo(){ if(histIdx<hist.length-1){ histIdx++; histRestore(hist[histIdx]); } else toast('沒有可取消復原的動作'); }
+
+/* ---- 框選文字時出現的浮動工具列（像 Word 的迷你工具列） ---- */
+function hideMini(){ $('miniBar').style.display='none'; }
+function showMini(){
+  const sel=getSelection();
+  if(!sel||!sel.rangeCount||sel.isCollapsed){ hideMini(); return; }
+  const r=sel.getRangeAt(0); if(!hostOf(r.commonAncestorContainer)){ hideMini(); return; }
+  if(!r.getBoundingClientRect){ return; }
+  const rect=r.getBoundingClientRect(); if(!rect.width&&!rect.height){ hideMini(); return; }
+  const bar=$('miniBar'); bar.style.display='flex';
+  const w=bar.offsetWidth, h=bar.offsetHeight;
+  bar.style.left=Math.max(8,Math.min(innerWidth-w-8,rect.left+rect.width/2-w/2))+'px';
+  let top=rect.top-h-10; if(top<8) top=rect.bottom+10; bar.style.top=top+'px';
+}
+
+/* ---- 編輯器行為 ---- */
+function bindEditor(){
+  const page=$('docPage');
+  page.addEventListener('input',e=>{
+    const host=hostOf(e.target); if(!host) return;
+    if(!host.textContent.replace(/\u200b/g,'').trim() && !host.querySelector('img,ul,ol') && host.innerHTML!=='') host.innerHTML='';
+    if(host.id==='ed-char') updateDocTitle();
+    markDirty();
+  });
+  page.addEventListener('mouseup',()=>setTimeout(showMini,0));
+  page.addEventListener('keyup',e=>{ if(e.shiftKey||e.key==='Shift') setTimeout(showMini,0); });
+  $('viewDoc').addEventListener('scroll',hideMini);
+  page.addEventListener('keydown',e=>{
+    const k=(e.key||'').toLowerCase();
+    if((e.ctrlKey||e.metaKey)&&k==='z'&&!e.shiftKey){ e.preventDefault(); histUndo(); return; }
+    if((e.ctrlKey||e.metaKey)&&(k==='y'||(k==='z'&&e.shiftKey))){ e.preventDefault(); histRedo(); return; }
+  });
+  page.addEventListener('keydown',e=>{ if(e.key==='Enter'){ const h=hostOf(e.target); if(h&&h.classList.contains('single')) e.preventDefault(); } });
+  page.addEventListener('paste',e=>{
+    e.preventDefault();
+    let t=(e.clipboardData||window.clipboardData).getData('text/plain')||'';
+    const h=hostOf(e.target); if(h&&h.classList.contains('single')) t=t.replace(/\s+/g,' ');
+    document.execCommand('insertText',false,t);
+  });
+  ['dragover','drop'].forEach(ev=>page.addEventListener(ev,e=>e.preventDefault()));
+  document.addEventListener('mousedown',e=>{ if(!e.target.closest('#miniBar')) hideMini(); if(!e.target.closest('.fontbox')) hideFontList(); if(!e.target.closest('#idsPop')&&!e.target.closest('.rb-big')) $('idsPop').style.display='none'; });
+  window.addEventListener('beforeunload',e=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });
+}
+function updateDocTitle(){
+  const c=($('ed-char').textContent||'').trim();
+  $('wdDocTitle').textContent=(c||(charImg?'（圖片字）':'未命名'))+' - 僻字考究網後臺';
+}
+
+/* ---- 載入／新增／收集 ---- */
+function setSave(msg,warn){ const s=$('wdSave'); s.textContent=msg; s.classList.toggle('warn',!!warn); }
+function newEntry(){
+  flushSave().then(()=>{
+    curId=db.collection('characters').doc().id;
+    fillPage({});
+    setSave('新字條（輸入「字」後自動儲存）');
+  });
+}
+function fillPage(d){
+  loading=true;
+  const fam=legacyFamily(d.font);
+  $('ed-char').innerHTML = d.charHtml ? sanitizeHtml(d.charHtml) : (d.char ? ((fam&&fam!=='TW-Kai')?`<span style="font-family:'${fam}',serif;">${escHtml(d.char)}</span>`:escHtml(d.char)) : '');
+  $('ed-zhuyin').innerHTML = d.zhuyinHtml ? sanitizeHtml(d.zhuyinHtml) : escHtml(formatEnumField(d.zhuyin));
+  $('ed-pinyin').innerHTML = d.pinyinHtml ? sanitizeHtml(d.pinyinHtml) : escHtml(formatEnumField(d.pinyin));
+  $('ed-radical').innerHTML = d.radicalHtml ? sanitizeHtml(d.radicalHtml) : escHtml(d.radical||'');
+  $('ed-strokes').innerHTML = d.strokesHtml ? sanitizeHtml(d.strokesHtml) : (d.totalStrokes?String(d.totalStrokes):'');
+  $('ed-ids').innerHTML = d.idsHtml ? sanitizeHtml(d.idsHtml) : escHtml(d.ids||'');
+  $('ed-def').innerHTML = sanitizeHtml(d.definition||'');
+  charImg=d.charImage||''; renderCharImg();
+  refsState=(d.references||[]).map(r=>({img:r.img||'',caption:r.caption||''})); renderRefs();
+  dirty=false; loading=false; savedRange=null; activeHost=null;
+  updateDocTitle(); histReset();
+}
+function openEntry(id){
+  const d=DATA.find(x=>x.id===id); if(!d) return;
+  flushSave().then(()=>{ curId=id; fillPage(d); setSave('已開啟'); wdTab('home'); });
+}
+const txt = el => (el.textContent||'').replace(/\u200b/g,'').trim();
+const richOf = el => txt(el) ? sanitizeHtml(el.innerHTML).trim() : '';
+function syncRefs(){
+  document.querySelectorAll('#edRefs .ref-edit').forEach(box=>{
+    const i=+box.dataset.i; if(refsState[i]) refsState[i].caption=sanitizeHtml(box.querySelector('.ref-cap').innerHTML).trim();
+  });
+}
+function collectEntry(){
+  syncRefs();
+  const char=txt($('ed-char'));
+  return {
+    char, charHtml:richOf($('ed-char')), charImage:charImg,
+    zhuyin:parseEnumField(txt($('ed-zhuyin'))), zhuyinHtml:richOf($('ed-zhuyin')),
+    pinyin:parseEnumField(txt($('ed-pinyin'))), pinyinHtml:richOf($('ed-pinyin')),
+    radical:txt($('ed-radical')), radicalHtml:richOf($('ed-radical')),
+    totalStrokes:parseInt(txt($('ed-strokes')))||0, strokesHtml:richOf($('ed-strokes')),
+    ids:txt($('ed-ids')), idsHtml:richOf($('ed-ids')),
+    definition:txt($('ed-def'))||$('ed-def').querySelector('img,ul,ol')?sanitizeHtml($('ed-def').innerHTML).trim():'',
+    references:refsState.map(r=>({img:r.img,caption:r.caption})),
+    font:''
+  };
+}
+
+/* ---- 自動儲存（像 Word 的 AutoSave：編輯後約 1 秒自動寫入，前台即時同步） ---- */
+function markDirty(){
+  if(loading||restoring||!curId) return;
+  histSoon();
+  dirty=true; setSave('編輯中…'); clearTimeout(saveTimer); saveTimer=setTimeout(saveNow,1000);
+}
+async function saveNow(){
+  clearTimeout(saveTimer);
+  if(!curId||!dirty) return;
+  const e=collectEntry();
+  if(!e.char && !e.charImage){ setSave('尚未輸入「字」，暫不儲存',true); return; }
+  if(e.char && DATA.some(x=>x.id!==curId && x.char===e.char)){ setSave('⚠ 已有相同的字，未儲存（同一個字不重複收錄）',true); return; }
+  const kb=Math.round(JSON.stringify(e).length/1024);
+  if(kb>900){ setSave(`⚠ 資料約 ${kb}KB，超過單筆上限，請減少圖片`,true); return; }
+  setSave('儲存中…');
+  const slow=setTimeout(()=>setSave('⚠ 儲存很久沒有完成：可能是廣告阻擋／隱私外掛擋下了 Firestore，請對本網站暫停外掛',true),8000);
+  try{
+    await db.collection('characters').doc(curId).set(e); clearTimeout(slow);
+    dirty=false; const t=new Date(); setSave('已儲存 ✓ '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'));
+  }catch(err){ clearTimeout(slow); setSave('✗ 儲存失敗：'+err.message,true); console.error(err); }
+}
+async function flushSave(){ clearTimeout(saveTimer); if(dirty) await saveNow(); }
+
+/* ---- 字形圖片（尚未造字） ---- */
+function renderCharImg(){
+  $('edCharImgWrap').innerHTML=charImg?`<div class="charimg-box"><img src="${charImg}"><button title="移除圖片" onclick="charImgRemove()">✕</button></div><div class="pending-badge">尚未造字，暫以圖片呈現</div>`:'';
+}
+function charImgPick(input){
+  const f=input.files[0]; input.value=''; if(!f) return;
+  compressImage(f,900,0.82).then(u=>{ charImg=u; renderCharImg(); updateDocTitle(); markDirty(); }).catch(()=>toast('圖片處理失敗'));
+}
+function charImgRemove(){ charImg=''; renderCharImg(); updateDocTitle(); markDirty(); }
+
+/* ---- 參考文獻 ---- */
+function renderRefs(){
+  $('edRefs').innerHTML=refsState.length?refsState.map((r,i)=>`
+    <div class="ref-edit" data-i="${i}">
+      <div class="ed ref-cap" contenteditable="true" spellcheck="false" data-ph="文獻出處說明，例如：《廣韻·去聲》">${sanitizeHtml(r.caption||'')}</div>
+      ${r.img?`<img src="${r.img}">`:''}
+      <div class="ref-tools">
+        <label>${r.img?'更換圖片':'上傳圖片'}<input type="file" accept="image/*" hidden onchange="refImg(${i},this)"></label>
+        ${r.img?`<button onclick="refImgRemove(${i})">移除圖片</button>`:''}
+        <button class="del" onclick="refRemove(${i})">刪除此項</button>
+      </div>
+    </div>`).join(''):'<div class="ph-note">（尚無參考文獻）</div>';
+}
+function addRef(){ syncRefs(); refsState.push({img:'',caption:''}); renderRefs(); markDirty(); }
+function refRemove(i){ syncRefs(); refsState.splice(i,1); renderRefs(); markDirty(); }
+function refImgRemove(i){ syncRefs(); refsState[i].img=''; renderRefs(); markDirty(); }
+function refImg(i,input){
+  const f=input.files[0]; input.value=''; if(!f) return;
+  syncRefs();
+  compressImage(f,1000,0.8).then(u=>{ refsState[i].img=u; renderRefs(); markDirty(); }).catch(()=>toast('圖片處理失敗'));
+}
+
+/* ---- 檔案：字條清單／匯出／刪除 ---- */
+function renderFileList(){
+  const body=$('fileBody'); if(!body) return;
+  const q=($('fileSearch').value||'').trim();
+  let list=DATA; if(q) list=DATA.filter(d=>(d.char||'').includes(q)||(d.pinyin||[]).join('').includes(q)||(d.radical||'').includes(q));
+  body.innerHTML=list.map(d=>`<tr class="row" onclick="openEntry('${d.id}')">
+      <td class="glyph-cell">${d.charImage?`<img src="${d.charImage}">`:headInner(d)}</td>
+      <td>${d.charImage?'（圖片字）':escHtml(d.char||'')}</td>
+      <td class="phon">${escHtml((d.pinyin||[]).join('、'))}</td>
+      <td>${escHtml(d.radical||'')}</td><td>${d.totalStrokes||0}</td></tr>`).join('')
+    || '<tr><td colspan="5" style="color:#999;padding:24px;">尚無字條，點「新增字條」開始。</td></tr>';
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify(DATA,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='data-backup.json'; a.click(); URL.revokeObjectURL(a.href);
+}
+async function deleteCurrent(){
+  if(!curId||!DATA.some(x=>x.id===curId)){ toast('目前開啟的是尚未儲存的新字條'); return; }
+  const c=DATA.find(x=>x.id===curId);
+  if(!confirm('確定要刪除「'+(c.char||'圖片字')+'」這筆字條嗎？此動作無法復原。')) return;
+  dirty=false; clearTimeout(saveTimer);
+  try{ await db.collection('characters').doc(curId).delete(); toast('已刪除'); newEntry(); renderFileList(); }catch(err){ toast('刪除失敗：'+err.message); }
+}
+
+/* ---- 字型庫：左側名稱、右側上傳 ---- */
+let pendingFont=null;
+function setFmStatus(family,msg){ const el=document.querySelector(`.fm-row[data-family="${family}"] .fm-status`); if(el) el.textContent=msg; }
+function renderFontManager(){
+  const ok=!!localStorage.getItem('ghToken');
+  const regWarn = registryErr ? '<div style="color:var(--seal);margin-bottom:8px;">⚠ 字型庫目前無法讀寫（Firestore 權限不足）：請到 Firebase → Firestore Database → 規則，加入 <b>match /fonts/{docId} { allow read: if true; allow write: if request.auth != null; }</b>（完整規則見 README 第四節）。在此之前，網站使用內建的預設字型清單，不影響瀏覽。</div>' : '';
+  $('fmToken').innerHTML = regWarn + (ok
+    ? '✅ 已設定 GitHub 權杖，可直接上傳字型檔。 <button class="btn" onclick="openGh()">更換權杖</button> <button class="btn" onclick="clearGh()">清除</button>'
+    : '⚠ 尚未設定 GitHub 權杖（上傳字型檔前需要先設定一次）。 <button class="btn primary" onclick="openGh()">設定權杖</button>');
+  $('fmList').innerHTML=FONTS.map((f,i)=>`
+    <div class="fm-row" data-family="${f.family}">
+      <div class="fm-name"><b>${escHtml(f.name)}</b><small>${f.family} ・ ${escHtml(f.file||'')}${f.v?' ・ 已更新':''}</small><span class="fm-status"></span><span class="fm-check"></span></div>
+      <div class="fm-act">
+        <input type="file" id="fmf-${i}" hidden accept=".woff2,.woff,.ttf,.otf,.ttc" onchange="fontPicked(${i},this)">
+        <button class="btn primary" onclick="$('fmf-${i}').click()">上傳</button>
+        ${f.builtin?'':`<button class="btn" onclick="removeFont('${f.family}')">移除</button>`}
+      </div>
+    </div>`).join('');
+}
+function fontUrl(f){ return f.file+(f.v?'?v='+f.v:''); }
+function fmCheckEl(f){ return document.querySelector(`.fm-row[data-family="${f.family}"] .fm-check`); }
+async function checkFontFile(f){
+  const el=fmCheckEl(f); if(!el) return false;
+  el.className='fm-check'; el.textContent='檢查中…';
+  try{
+    const r=await fetch(fontUrl(f),{method:'HEAD',cache:'no-store'});
+    if(!r.ok){ el.className='fm-check bad'; el.textContent='✗ 找不到字型檔（HTTP '+r.status+'）：請確認 '+f.file+' 已上傳到 GitHub 的 fonts 資料夾；找不到時，文字會變成系統備用字型'; return false; }
+    const cl=parseInt(r.headers.get('content-length')||'0');
+    if(r.headers.get('content-length')!==null && cl<1024){ el.className='fm-check bad'; el.textContent='✗ 網站上的檔案只有 '+cl+' bytes，是空檔或上傳失敗（正常應為數 MB）：請重新上傳 '+f.file; return false; }
+    el.className='fm-check ok'; el.textContent='✓ 檔案存在'+(cl?'（'+(cl/1048576).toFixed(1)+' MB）':'');
+    return true;
+  }catch(e){ el.className='fm-check bad'; el.textContent='✗ 無法檢查：'+e.message; return false; }
+}
+async function testFontDecode(f){
+  const el=fmCheckEl(f); if(!el) return;
+  const old=el.textContent; el.textContent=old+'　測試載入中…';
+  try{ const ff=new FontFace('__test_'+f.family,'url('+fontUrl(f)+')'); await ff.load(); el.className='fm-check ok'; el.textContent=old+'　✓ 瀏覽器可正常載入'; }
+  catch(e){ el.className='fm-check bad'; el.textContent=old+'　✗ 瀏覽器無法解析這個字型檔（檔案損毀或格式不被接受）'; }
+}
+async function checkAllFonts(){ for(const f of FONTS){ if(await checkFontFile(f)) await testFontDecode(f); } toast('字型檢查完成'); }
+function probeFont(family){
+  if(!document.fonts||!document.fonts.load) return;
+  document.fonts.load('20px "'+family+'"','字').catch(()=>toast('⚠ 字型「'+family+'」載入失敗，文字會變成備用字型。請到「字型庫」按「檢查所有字型」查看原因'));
+}
+function openGh(){ $('ghTokenIn').value=''; $('ghModal').style.display='flex'; }
+function closeGh(){ $('ghModal').style.display='none'; pendingFont=null; }
+function clearGh(){ localStorage.removeItem('ghToken'); renderFontManager(); }
+function saveGhToken(){
+  const t=$('ghTokenIn').value.trim(); if(!t){ toast('請貼上權杖'); return; }
+  localStorage.setItem('ghToken',t); $('ghModal').style.display='none'; renderFontManager();
+  if(pendingFont){ const p=pendingFont; pendingFont=null; uploadFont(p.font,p.file); }
+}
+function fontPicked(i,input){ const f=input.files[0]; input.value=''; if(f) uploadFont(FONTS[i],f); }
+function addFontClick(){ if(!$('fmNewName').value.trim()){ toast('請先輸入字型名稱'); return; } $('fmNewFile').click(); }
+function addFontPicked(input){
+  const f=input.files[0]; input.value=''; if(!f) return;
+  const name=$('fmNewName').value.trim();
+  const ascii=name.replace(/[^A-Za-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'');
+  let family=ascii.length>=3?ascii:'F'+Date.now().toString(36);
+  if(FONTS.some(x=>x.family===family)) family+='-'+Date.now().toString(36).slice(-3);
+  FONTS.push({name,family,file:'',builtin:false}); renderFontManager();
+  uploadFont(FONTS[FONTS.length-1],f);
+}
+async function removeFont(family){
+  if(!confirm('從字型庫移除這個字型？（已套用此字型的文字會改用預設字型；GitHub 上的檔案不會被刪除）')) return;
+  try{ await db.collection('fonts').doc(family).delete(); toast('已移除'); }catch(err){ toast('移除失敗：'+err.message); }
+}
+
+/*FONTTOOLS-START*/
+const TTC_DROP=['GDEF','GSUB','GPOS','DSIG'];
+function ttcFaces(buf){
+  const dv=new DataView(buf);
+  if(buf.byteLength<16||dv.getUint32(0)!==0x74746366) return null;
+  const n=dv.getUint32(8), faces=[];
+  for(let i=0;i<n;i++){ const off=dv.getUint32(12+4*i); faces.push({index:i,offset:off,name:faceName(dv,off)}); }
+  return faces;
+}
+function sfntTables(dv,off){
+  const n=dv.getUint16(off+4), tabs=[];
+  for(let i=0;i<n;i++){ const r=off+12+16*i;
+    tabs.push({tag:String.fromCharCode(dv.getUint8(r),dv.getUint8(r+1),dv.getUint8(r+2),dv.getUint8(r+3)),checksum:dv.getUint32(r+4),offset:dv.getUint32(r+8),length:dv.getUint32(r+12)}); }
+  return {sfnt:dv.getUint32(off),tabs};
+}
+function faceName(dv,off){
+  try{
+    const {tabs}=sfntTables(dv,off), t=tabs.find(x=>x.tag==='name'); if(!t) return '（無名稱）';
+    const cnt=dv.getUint16(t.offset+2), so=dv.getUint16(t.offset+4); let best='';
+    for(let i=0;i<cnt;i++){ const r=t.offset+6+12*i, plat=dv.getUint16(r), id=dv.getUint16(r+6), len=dv.getUint16(r+8), o=dv.getUint16(r+10);
+      if(id!==4&&id!==1) continue; let str='';
+      if(plat===3||plat===0){ for(let k=0;k<len;k+=2) str+=String.fromCharCode(dv.getUint16(t.offset+so+o+k)); }
+      else { for(let k=0;k<len;k++) str+=String.fromCharCode(dv.getUint8(t.offset+so+o+k)); }
+      if(id===4 && str) return str; if(!best) best=str; }
+    return best||'（無名稱）';
+  }catch(e){ return '（無名稱）'; }
+}
+/* 從 TTC 或單一 sfnt 取出一個字面，產生獨立的 TTF 位元組；dropTags 內的表會被丟棄 */
+function extractFace(buf,off,dropTags){
+  const dv=new DataView(buf), {sfnt,tabs}=sfntTables(dv,off);
+  const keep=tabs.filter(t=>!dropTags.includes(t.tag)).sort((a,b)=>a.tag<b.tag?-1:1), n=keep.length;
+  let pos=12+16*n; const parts=keep.map(t=>{ const o=pos; pos+=(t.length+3)&~3; return {t,o}; });
+  const out=new Uint8Array(pos), odv=new DataView(out.buffer);
+  const pow=Math.pow(2,Math.floor(Math.log2(n)));
+  odv.setUint32(0,sfnt); odv.setUint16(4,n); odv.setUint16(6,pow*16); odv.setUint16(8,Math.floor(Math.log2(pow))); odv.setUint16(10,n*16-pow*16);
+  parts.forEach((p,i)=>{ const r=12+16*i;
+    for(let k=0;k<4;k++) odv.setUint8(r+k,p.t.tag.charCodeAt(k));
+    odv.setUint32(r+4,p.t.checksum); odv.setUint32(r+8,p.o); odv.setUint32(r+12,p.t.length);
+    out.set(new Uint8Array(buf,p.t.offset,p.t.length),p.o); });
+  return out;
+}
+async function deflateBytes(u8){
+  const stream=new Blob([u8]).stream().pipeThrough(new CompressionStream('deflate'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+/* TTF/OTF → WOFF（每個表各自 zlib 壓縮，檔案約縮小一半；所有瀏覽器都支援） */
+async function sfntToWoff(u8){
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength), flavor=dv.getUint32(0), n=dv.getUint16(4), tabs=[];
+  for(let i=0;i<n;i++){ const r=12+16*i;
+    tabs.push({tag:String.fromCharCode(dv.getUint8(r),dv.getUint8(r+1),dv.getUint8(r+2),dv.getUint8(r+3)),checksum:dv.getUint32(r+4),offset:dv.getUint32(r+8),length:dv.getUint32(r+12)}); }
+  tabs.sort((a,b)=>a.tag<b.tag?-1:1);
+  let totalSfnt=12+16*n; const blobs=[];
+  for(const t of tabs){
+    totalSfnt+=(t.length+3)&~3;
+    const raw=u8.subarray(t.offset,t.offset+t.length), comp=await deflateBytes(raw);
+    blobs.push(comp.length<raw.length?comp:raw);
+  }
+  let pos=44+20*n; const offs=blobs.map(b=>{ const o=pos; pos+=(b.length+3)&~3; return o; });
+  const out=new Uint8Array(pos), odv=new DataView(out.buffer);
+  odv.setUint32(0,0x774F4646); odv.setUint32(4,flavor); odv.setUint32(8,pos); odv.setUint16(12,n); odv.setUint16(14,0); odv.setUint32(16,totalSfnt); odv.setUint16(20,1); odv.setUint16(22,0);
+  tabs.forEach((t,i)=>{ const r=44+20*i;
+    for(let k=0;k<4;k++) odv.setUint8(r+k,t.tag.charCodeAt(k));
+    odv.setUint32(r+4,offs[i]); odv.setUint32(r+8,blobs[i].length); odv.setUint32(r+12,t.length); odv.setUint32(r+16,t.checksum);
+    out.set(blobs[i],offs[i]); });
+  return out;
+}
+function bytesToB64(bytes){ let bin=''; const CH=0x8000; for(let i=0;i<bytes.length;i+=CH) bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH)); return btoa(bin); }
+/*FONTTOOLS-END*/
+
+function fileToBase64(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]); r.onerror=rej; r.readAsDataURL(file); }); }
+async function waitDeployed(path,size,isReplace,tick){
+  const t0=Date.now(), limit=(isReplace?3:5)*60*1000;
+  while(Date.now()-t0<limit){
+    try{
+      const r=await fetch(`${path}?_=${Math.random()}`,{method:'HEAD',cache:'no-store'});
+      if(r.ok){ const cl=parseInt(r.headers.get('content-length')||'0'); if(!isReplace&&cl>=10240) return true; if(isReplace&&cl===size) return true; }
+    }catch(e){}
+    tick(Math.round((Date.now()-t0)/1000)); await sleep(6000);
+  }
+  return isReplace;
+}
+/* 把使用者選的檔案整理成可上傳的 WOFF（支援 ttf／otf／ttc／woff／woff2） */
+async function prepareFont(font,file,st){
+  const ext=(file.name.split('.').pop()||'').toLowerCase();
+  if(!['ttf','otf','ttc','woff','woff2'].includes(ext)) throw new Error('只接受 ttf／otf／ttc／woff／woff2 字型檔');
+  if(file.size<10240) throw new Error('這個檔案只有 '+file.size+' bytes，是空檔或損毀的檔案，請重新取得字型檔');
+  const buf=await file.arrayBuffer();
+  if(ext==='woff'||ext==='woff2') return {bytes:new Uint8Array(buf),ext};
+  let sfnt;
+  const faces=ttcFaces(buf);
+  if(faces){
+    let guess=0; const m=font.family.match(/Plane(\d)/i), want=m?m[1]:(/WenJinMincho$/i.test(font.family)?'0':null);
+    if(want!==null){ const g=faces.findIndex(f=>new RegExp('(Plane\\s*|第\\s*)'+want+'(?!\\d)','i').test(f.name)); if(g>=0) guess=g; }
+    const ans=prompt('這個字型集合包含 '+faces.length+' 個字面：\n'+faces.map(f=>f.index+'：'+f.name).join('\n')+'\n\n請輸入要上傳到「'+font.name+'」的編號：',String(guess));
+    if(ans===null) throw new Error('已取消');
+    const idx=parseInt(ans); if(!(idx>=0&&idx<faces.length)) throw new Error('編號不正確');
+    st('切出字面 '+idx+'…'); sfnt=extractFace(buf,faces[idx].offset,TTC_DROP);
+  } else { sfnt=new Uint8Array(buf); }
+  if(typeof CompressionStream==='undefined') return {bytes:sfnt,ext:'ttf'};
+  st('壓縮成 WOFF…'); const woff=await sfntToWoff(sfnt);
+  return {bytes:woff,ext:'woff'};
+}
+async function uploadFont(font,file){
+  const token=localStorage.getItem('ghToken');
+  if(!token){ pendingFont={font,file}; openGh(); return; }
+  const st=m=>setFmStatus(font.family,m);
+  try{
+    st('處理字型檔…'); const {bytes,ext}=await prepareFont(font,file,st);
+    if(bytes.length>95*1024*1024) throw new Error('處理後仍超過 95MB，GitHub 無法接受');
+    const path=`fonts/${font.family}.${ext}`;
+    st('上傳到 GitHub（'+(bytes.length/1048576).toFixed(1)+' MB）…'); const b64=bytesToB64(bytes);
+    const api=`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+    const headers={Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json'};
+    let sha; const g=await fetch(`${api}?ref=${GH.branch}`,{headers});
+    if(g.ok) sha=(await g.json()).sha; else if(g.status===401||g.status===403) throw new Error('權杖無效或權限不足（需要 Contents：Read and write）');
+    const put=await fetch(api,{method:'PUT',headers,body:JSON.stringify({message:'更新字型：'+font.name,content:b64,branch:GH.branch,...(sha?{sha}:{})})});
+    if(!put.ok){ const j=await put.json().catch(()=>({})); throw new Error(j.message||('GitHub 回應 '+put.status)); }
+    st('已上傳，等待網站部署（約 1～3 分鐘）…');
+    const ok=await waitDeployed(path,bytes.length,!!sha,s=>st(`等待網站部署… ${s} 秒`));
+    await db.collection('fonts').doc(font.family).set({name:font.name,family:font.family,file:path,v:Date.now(),size:bytes.length});
+    st(ok?'✓ 已套用到前後台':'✓ 已登記（網站部署較慢，稍後重新整理即可）');
+  }catch(err){ st('✗ '+err.message); console.error(err); }
+}
+
+/* ---- 回報信箱 ---- */
+function renderReports(){
+  db.collection('reports').orderBy('time','desc').get().then(snap=>{
+    const reports=snap.docs.map(d=>({id:d.id,...d.data()})), body=$('reportsBody');
+    if(!reports.length){ body.innerHTML='<div style="color:#999;padding:30px 0;">目前信箱是空的</div>'; return; }
+    body.innerHTML=reports.map(r=>`<div class="report-card"><div class="meta">${new Date(r.time).toLocaleString('zh-TW')} · 字：${escHtml(r.char||'（無）')}${r.contact?' · 聯絡方式：'+escHtml(r.contact):''}</div><div class="txt">${escHtml(r.text)}</div><button class="btn" onclick="deleteReport('${r.id}')">刪除</button></div>`).join('');
+  }).catch(err=>{ $('reportsBody').innerHTML='<div style="color:var(--seal);">讀取失敗：'+escHtml(err.message)+'</div>'; });
+}
+function deleteReport(id){ db.collection('reports').doc(id).delete().then(renderReports); }
+function clearReports(){
+  if(!confirm('確定清空所有回報紀錄？')) return;
+  db.collection('reports').get().then(snap=>{ const b=db.batch(); snap.docs.forEach(d=>b.delete(d.ref)); return b.commit(); }).then(renderReports);
+}
+
+/* 啟動 */
+applyRoute();
+</script>
+</body>
+</html>
